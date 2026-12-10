@@ -1,0 +1,394 @@
+:root {
+  --noche: #0d2b2a;
+  --hoja: #2f7d5b;
+  --oro: #ffe27a;
+  --rosa: #f6b8d0;
+  --crema: #fff9e8;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  font-family: Quicksand, sans-serif;
+  color: var(--crema);
+  text-align: center;
+  background: radial-gradient(circle at 50% 0%, var(--hoja), var(--noche) 70%) fixed;
+}
+
+#polvo { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+
+.pantalla {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem 1rem;
+  animation: aparecer 0.8s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(20px); }
+}
+
+h1, h2 {
+  font-family: "Dancing Script", cursive;
+  color: var(--oro);
+  text-shadow: 0 0 20px var(--oro);
+}
+h1 { font-size: clamp(3.2rem, 15vw, 6.2rem); }
+h2 { font-size: clamp(2.2rem, 9vw, 3.6rem); }
+
+/* --- PORTADA TEMÁTICA PIXIE HOLLOW --- */
+#portada {
+  position: relative;
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(13, 43, 42, 0.55), rgba(7, 26, 25, 0.85)),
+    url("../assets/img/portada-bosque.jpg");
+  background-size: cover, 140% auto;
+  background-position: center, 0% center;
+  background-repeat: no-repeat;
+}
+.portada-contenido {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.subtitulo {
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--crema);
+  opacity: 0.95;
+}
+
+.subtitulo-secundario {
+  font-size: 1.05rem;
+  color: var(--crema);
+  opacity: 0.9;
+}
+
+.deco-tink {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  width: clamp(110px, 18vw, 190px);
+  pointer-events: none;
+  filter: drop-shadow(0 0 18px rgba(255, 226, 122, 0.7));
+  animation: flotar 3.5s ease-in-out infinite;
+  z-index: 2;
+}
+
+.hada-luz-contenedor {
+  position: relative;
+  width: 190px;
+  height: 135px;
+  display: grid;
+  place-items: center;
+  margin: 0.4rem 0;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+.alas-hada {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(255, 226, 122, 0.55));
+  animation: aleteo 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes aleteo {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.84); }
+}
+
+.luz {
+  width: 85px;
+  height: 85px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: radial-gradient(circle, #fff, var(--oro) 35%, transparent 70%);
+  box-shadow: 0 0 35px var(--oro);
+}
+
+@keyframes flotar {
+  50% { transform: translateY(-16px) scale(1.06); }
+}
+
+.pista {
+  font-size: 0.95rem;
+  color: var(--crema);
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* --- PUERTAS DEL BOSQUE --- */
+#puertas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.2rem;
+  width: min(720px, 100%);
+}
+
+.puerta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  min-height: 190px;
+  padding: 1.2rem 0.5rem;
+  border: 4px solid #c9955c;
+  border-radius: 100px 100px 16px 16px;
+  background: linear-gradient(#7a4f2e, #4d2f1b);
+  color: var(--crema);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.puerta:hover,
+.puerta:focus-visible {
+  transform: translateY(-8px);
+  box-shadow: 0 0 30px var(--oro);
+}
+
+.icono { font-size: 3rem; }
+
+.boton {
+  padding: 0.7rem 1.4rem;
+  border: 0;
+  border-radius: 99px;
+  cursor: pointer;
+  background: var(--rosa);
+  color: var(--noche);
+  font: 600 1rem Quicksand, sans-serif;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.boton:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 15px rgba(246, 184, 208, 0.6);
+}
+
+/* --- GALERÍA Y FOTOS --- */
+#fotos {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  width: 100%;
+}
+
+.lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+h3 {
+  display: inline-block;
+  max-width: 92%;
+  font-family: "Dancing Script", cursive;
+  font-size: 2.3rem;
+  color: var(--noche);
+  background: var(--crema);
+  outline: 2px dashed var(--rosa);
+  outline-offset: -6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  padding: 0.5rem 2.2rem;
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+}
+
+h4 {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.6rem;
+  color: var(--rosa);
+  text-shadow: 0 0 10px rgba(246, 184, 208, 0.45);
+  letter-spacing: 0.5px;
+  max-width: 780px;
+  margin: 0 auto 1.2rem;
+  padding-bottom: 6px;
+}
+
+.polaroid {
+  width: 230px;
+  padding: 10px 10px 14px;
+  border: 0;
+  cursor: pointer;
+  background: var(--crema);
+  color: var(--noche);
+  font: 600 0.95rem Quicksand, sans-serif;
+  transform: rotate(-3deg);
+  transition: transform 0.3s;
+}
+
+.polaroid:nth-child(even) { transform: rotate(3deg); }
+.polaroid:hover { transform: rotate(0) scale(1.06); }
+
+.polaroid img,
+.hueco {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.hueco {
+  display: grid;
+  place-items: center;
+  background: #d9e8d5;
+  font-size: 3rem;
+}
+
+/* --- CARTA --- */
+.papel {
+  width: min(560px, 100%);
+  padding: 2rem;
+  border-radius: 12px;
+  white-space: pre-line;
+  background: var(--crema);
+  color: var(--noche);
+  line-height: 1.8;
+  text-align: left;
+}
+
+/* --- VISOR MODAL --- */
+dialog {
+  margin: auto;
+  max-width: 92vw;
+  padding: 1rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--crema);
+  text-align: center;
+}
+
+dialog::backdrop { background: rgb(0 0 0 / 0.8); }
+dialog img { max-width: 100%; max-height: 70vh; }
+dialog p { margin: 0.8rem 0; color: var(--noche); font-weight: 600; }
+
+.visor-botones {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+#btn-musica {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rosa);
+  cursor: pointer;
+}
+
+
+/* --- BOTÓN FLOTANTE DE TINKER BELL --- */
+.tink-flotante {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  z-index: 10;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+.tink-flotante img {
+  width: 105px;
+  height: auto;
+  filter: drop-shadow(0 0 14px rgba(255, 226, 122, 0.85));
+  transition: transform 0.25s;
+}
+
+.tink-flotante:hover img {
+  transform: scale(1.12) rotate(-4deg);
+}
+
+/* Ventanita / nubecita encima de Tink */
+.globo-tink {
+  position: relative;
+  background: var(--crema);
+  color: var(--noche);
+  font: 700 0.85rem Quicksand, sans-serif;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--oro);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 12px var(--oro);
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+
+/* Triangulito inferior de la nubecita apuntando hacia Tink */
+.globo-tink::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 7px 7px 0;
+  border-style: solid;
+  border-color: var(--oro) transparent transparent;
+}
+
+/* Modal de la carta linda */
+.modal-carta {
+  background: radial-gradient(circle at top, #1b4d3e, var(--noche));
+  border: 2px solid var(--oro);
+  box-shadow: 0 0 35px rgba(255, 226, 122, 0.4);
+  padding: 1.8rem 1.4rem;
+  max-width: min(580px, 92vw);
+  font-family: "Shadows Into Light", cursive;
+  h3 {
+  font-family: "Dancing Script", cursive;
+}
+}
+.boton-cerrar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rosa);
+  color: var(--noche);
+  font-size: 1.2rem;
+  cursor: pointer;
+  font-family: "Dancing Script", cursive;
+
+}
+.modal-carta .papel {
+  margin: 0 auto 1.2rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  
+}
